@@ -84,7 +84,7 @@ jobs:
       fail-fast: false
     steps:
       - name: Checkout ONNX Runtime - All Platforms
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: Microsoft/onnxruntime
           ref: ${{ env.ONNXRUNTIME_TAG }}
@@ -92,7 +92,7 @@ jobs:
           path: onnxruntime-src
 
       - name: Checkout libsodium - All Platforms
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: jedisct1/libsodium
           ref: ${{ env.LIBSODIUM_TAG }}
@@ -101,7 +101,7 @@ jobs:
 
       - name: Checkout OpenSSL - All Platforms (except macOS / iOS)
         if: matrix.platform != 'macos' && matrix.platform != 'ios'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: openssl/openssl
           ref: ${{ env.OPENSSL_TAG }}
@@ -110,7 +110,7 @@ jobs:
 
       - name: Checkout OpenSSL - macOS (arm64) / iOS (arm64)
         if: matrix.platform == 'macos' || matrix.platform == 'ios'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: krzyzanowskim/OpenSSL
           ref: ${{ env.OPENSSL_APPLE_TAG }}
@@ -119,7 +119,7 @@ jobs:
 
       - name: Checkout SDL3_shadercross - All Platforms (except iOS / Android)
         if: matrix.platform != 'ios' && matrix.platform != 'android'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: libsdl-org/SDL_shadercross
           ref: ${{ env.SDL_SHADERCROSS_TAG }}
@@ -128,7 +128,7 @@ jobs:
 
       - name: Checkout NATS Client C - Windows (x64/arm64) / macOS
         if: matrix.platform == 'windows-x64' || matrix.platform == 'windows-arm64' || matrix.platform == 'macos'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: nats-io/nats.c
           path: nats-client-c-src
@@ -137,7 +137,7 @@ jobs:
 
       - name: Checkout hiredis - Windows (x64/arm64) / macOS
         if: matrix.platform == 'windows-x64' || matrix.platform == 'windows-arm64' || matrix.platform == 'macos'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: redis/hiredis
           path: hiredis-src
@@ -1343,7 +1343,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Download All Artifacts
         uses: actions/download-artifact@v8
